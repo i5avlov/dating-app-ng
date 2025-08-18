@@ -1,8 +1,14 @@
 import { Routes } from '@angular/router';
 import { HomeComponent } from './features/home/home.component';
+import { LoginComponent } from './features/auth/login/login.component';
+import { RegisterComponent } from './features/auth/register/register.component';
+import { UsersComponent } from './features/users/users/users.component';
+import { MessagesComponent } from './features/messages/messages/messages.component';
 
 export const routes: Routes = [
-  {
-    path: '', component: HomeComponent
-  }
+  { path: '', component: HomeComponent },
+  { path: 'register', component: RegisterComponent },
+  { path: 'login', component: LoginComponent },
+  { path: 'users', component: UsersComponent },
+  { path: 'messages', component: MessagesComponent }
 ];
