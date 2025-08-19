@@ -1,1 +1,21 @@
-<p>login works!</p>
+<h1>Login</h1>
+
+<form class="form" [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+  <div class="form-group">
+    <label for="" class="form-label">Email</label>
+    <input formControlName="email" type="text" class="form-control">
+    @if (isEmailError()) {
+      <span class="small text-danger">{{emailErrorMessage()}}</span>
+    }
+  </div>
+
+  <div class="form-group">
+    <label for="" class="form-label">Password</label>
+    <input formControlName="password" type="text" class="form-control">
+    @if (isPasswordError()) {
+      <span class="small text-danger">{{passwordErrorMessage()}}</span>
+    }
+  </div>
+
+  <button class="btn btn-outline-success mt-4">Login</button>
+</form>
