@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { UsersService } from '../../../core/services/users.service';
 import { UserProfileModel } from '../../../models/user.profile.model';
 import { ActivatedRoute } from '@angular/router';
+import { UserIndexModel } from '../../../models/user.index.model';
 
 @Component({
   selector: 'app-profile',
@@ -26,6 +27,14 @@ export class ProfileComponent implements OnInit {
       .subscribe(profileData => {
         this.userProfileData = profileData;
       });
+  }
+
+  public getUserName(firstName?: string, lastName?: string) {
+    return this.usersService.getUserName(firstName, lastName);
+  }
+
+  public getUserAge(dateOfBirth?: Date) {
+    return this.usersService.getUserAge(dateOfBirth);
   }
 
 }
