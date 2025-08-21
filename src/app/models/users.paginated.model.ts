@@ -1,7 +1,7 @@
 import { UserIndexModel } from "./user.index.model";
 
 export interface UsersPaginatedModel {
-  onPageElements: UserIndexModel[];
+  elements: UserIndexModel[];
 
   pageNumber: number;
   perPageCount: number;
