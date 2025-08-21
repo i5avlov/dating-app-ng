@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, signal } from '@angular/core';
 import { LoginModel } from '../../models/login.model';
-import { User } from '../../models/user.model';
+import { UserAuthModel } from '../../models/user.auth.model';
 import { Observable, tap } from 'rxjs';
 import { RegisterModel } from '../../models/register.model';
 
@@ -13,7 +13,7 @@ export class AuthService {
   private baseUrl = 'http://localhost:4000/api';
 
   // Current user
-  private _user = signal<User | null>(null);
+  private _user = signal<UserAuthModel | null>(null);
 
   // Public readonly current user
   public user = this._user.asReadonly();
@@ -33,19 +33,19 @@ export class AuthService {
 
   public register(registerData: RegisterModel) {
     return this.httpClient
-      .post<User>(this.baseUrl + '/auth/register', registerData)
+      .post<UserAuthModel>(this.baseUrl + '/auth/register', registerData)
       .pipe(
-        tap((user: User) => {
+        tap((user: UserAuthModel) => {
           this.setUser(user);
         })
       );
   }
 
-  public login(loginData: LoginModel): Observable<User> {
+  public login(loginData: LoginModel): Observable<UserAuthModel> {
     return this.httpClient
-      .post<User>(this.baseUrl + '/auth/login', loginData)
+      .post<UserAuthModel>(this.baseUrl + '/auth/login', loginData)
       .pipe(
-        tap((user: User) => {
+        tap((user: UserAuthModel) => {
           this.setUser(user);
         })
       );
@@ -59,7 +59,7 @@ export class AuthService {
   }
 
   // Sets user and saves user data until user is logged in
-  private setUser(user: User) {
+  private setUser(user: UserAuthModel) {
     this._user.set(user);
     localStorage.setItem('user', JSON.stringify(user));
   }
