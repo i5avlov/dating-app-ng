@@ -94,7 +94,7 @@ export class LoginComponent {
       .subscribe({
         next: (user) => {
           // Login success
-          this.router.navigate(['/home']);
+          this.router.navigate(['']);
         },
         error: (err) => {
           // Server error
