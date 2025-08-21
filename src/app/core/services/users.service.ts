@@ -16,4 +16,10 @@ export class UsersService {
     return this.httpClient.get<UsersPaginatedModel>(this.baseUrl + '/users');
   }
 
+  public getProfileDataById(userId: string | null): Observable<UserProfileModel | null> {
+    if (userId === null) {
+      return of(null);
+    }
+    return this.httpClient.get<UserProfileModel>(this.baseUrl + `/users/${userId}/profile`);
+  }
 }

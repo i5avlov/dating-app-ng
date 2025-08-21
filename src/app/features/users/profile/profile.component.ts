@@ -1,0 +1,31 @@
+import { Component, OnInit } from '@angular/core';
+import { UsersService } from '../../../core/services/users.service';
+import { UserProfileModel } from '../../../models/user.profile.model';
+import { ActivatedRoute } from '@angular/router';
+
+@Component({
+  selector: 'app-profile',
+  standalone: true,
+  imports: [],
+  templateUrl: './profile.component.html',
+  styleUrl: './profile.component.scss'
+})
+export class ProfileComponent implements OnInit {
+  public userProfileData: UserProfileModel | null = null;
+
+  public constructor(
+    private usersService: UsersService,
+    private route: ActivatedRoute
+  ) {}
+
+  public ngOnInit() {
+    const userId: string | null = this.route.snapshot.paramMap.get('userId');
+
+    this.usersService
+      .getProfileDataById(userId)
+      .subscribe(profileData => {
+        this.userProfileData = profileData;
+      });
+  }
+
+}

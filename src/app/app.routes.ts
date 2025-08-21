@@ -11,7 +11,8 @@ export const routes: Routes = [
   { path: 'register', component: RegisterComponent },
   { path: 'login', component: LoginComponent },
   { path: 'users', children: [
-    { path: '', component: UsersComponent }
+    { path: '', component: UsersComponent },
+    { path: ':userId/profile', component: ProfileComponent }
   ]},
   { path: 'messages', component: MessagesComponent }
 ];
