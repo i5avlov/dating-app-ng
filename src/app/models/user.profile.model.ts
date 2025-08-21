@@ -1,8 +1,10 @@
 export interface UserProfileModel {
   _id: string;
-  username: string;
+  firstName: string;
+  lastName: string;
   description: string;
   imageUrl: string;
+  dateOfBirth: Date;
   interests: string;
   gender: string;
   city: string;
