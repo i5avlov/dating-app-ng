@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { UsersService } from '../../../core/services/users.service';
 import { UsersPaginatedModel } from '../../../models/users.paginated.model';
+import { map } from 'rxjs';
+import { UserIndexModel } from '../../../models/user.index.model';
 
 @Component({
   selector: 'app-users',
@@ -22,6 +24,14 @@ export class UsersComponent implements OnInit {
       .subscribe(usersPaginated => {
         this.usersPaginated = usersPaginated;
       });
+  }
+
+  public getUserName(user: UserIndexModel) {
+    return this.usersService.getUserName(user.firstName, user.lastName);
+  }
+
+  public getUserAge(user: UserIndexModel) {
+    return this.usersService.getUserAge(user.dateOfBirth);
   }
 
 }

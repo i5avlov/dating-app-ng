@@ -1,14 +1,15 @@
 <div class="members-list">
     <div class="row gy-3">
-        @for (user of usersPaginated?.onPageElements; track $index) {
+        @for (user of usersPaginated?.elements; track $index) {
         <div class="col-md-3 gx-2">
             <div class="member p-3">
                 <div class="image-holder image-holder-user-index rounded">
                     <img src="{{user.imageUrl}}" alt="">
                 </div>
 
-                <h4 class="member-heading mt-2 mb-0">{{user.username}}</h4>
-                <!-- <p>{{user.age}} years</p> -->
+                <h4 class="member-heading mt-2 mb-0">{{getUserName(user)}}</h4>
+                <p><span>{{getUserAge(user)}} years | {{user.city}}</span></p>
+
                 <p>{{user.description}}</p>
 
                 <div class="button-group d-flex">
