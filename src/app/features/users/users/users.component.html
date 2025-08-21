@@ -10,7 +10,13 @@
                 <h4 class="member-heading mt-2 mb-0">{{getUserName(user)}}</h4>
                 <p><span>{{getUserAge(user)}} years | {{user.city}}</span></p>
 
-                <p>{{user.description}}</p>
+                <p>
+                  {{user.description | slice:0:50}}
+
+                  @if(user.description.length > 50){
+                  <span>...</span>
+                  }
+                </p>
 
                 <div class="button-group d-flex">
                     <!-- <form action="/users/like" method="POST">

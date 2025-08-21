@@ -3,11 +3,12 @@ import { UsersService } from '../../../core/services/users.service';
 import { UsersPaginatedModel } from '../../../models/users.paginated.model';
 import { map } from 'rxjs';
 import { UserIndexModel } from '../../../models/user.index.model';
+import { SlicePipe } from '@angular/common';
 
 @Component({
   selector: 'app-users',
   standalone: true,
-  imports: [],
+  imports: [SlicePipe],
   templateUrl: './users.component.html',
   styleUrl: './users.component.scss'
 })
