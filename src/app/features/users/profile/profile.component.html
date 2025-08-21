@@ -14,18 +14,22 @@
             <div class="ms-3">
                 <dt>Gender</dt><dd class="">{{userProfileData?.gender}}</dd>
             </div>
+
+            <div class="ms-3">
+                <dt>Age</dt><dd class="">{{getUserAge(userProfileData?.dateOfBirth)}} years</dd>
+            </div>
         </dl>
 
-        <h2 class="h4 mb-0">{{userProfileData?.username}}</h2>
+        <h2 class="h4 mb-0">{{getUserName(userProfileData?.firstName, userProfileData?.lastName)}}</h2>
         <p>User Profile</p>
 
         <dl class="profile-info">
             <div class="">
-                <dt>Description</dt><dd class="">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Minus aliquam quia ratione excepturi nemo ducimus quos, modi numquam eaque veritatis doloremque saepe iste maiores optio, soluta quibusdam ullam perspiciatis accusamus!</dd>
+                <dt>Description</dt><dd class="">{{userProfileData?.description}}</dd>
             </div>
 
             <div class="">
-                <dt>Interests</dt><dd class="">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Tenetur provident quam officia tempora inventore, recusandae veritatis ducimus animi hic cupiditate dolorum doloribus illum, aspernatur pariatur nihil voluptate expedita adipisci dignissimos!</dd>
+                <dt>Interests</dt><dd class="">{{userProfileData?.interests}}</dd>
             </div>
         </dl>
     </div>
