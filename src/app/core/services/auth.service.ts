@@ -10,7 +10,7 @@ import { RegisterModel } from '../../models/register.model';
 })
 export class AuthService {
   // Base authentication url
-  private baseUrl = 'http://localhost:4000/api';
+  private baseUrl = 'http://localhost:5000';
 
   // Current user
   private _user = signal<UserAuthModel | null>(null);
