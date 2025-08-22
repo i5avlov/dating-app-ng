@@ -3,7 +3,7 @@
 <form class="form" [formGroup]="loginForm" (ngSubmit)="onSubmit()">
   <div class="form-group">
     <label for="" class="form-label">Email</label>
-    <input formControlName="email" type="text" class="form-control">
+    <input formControlName="email" type="email" class="form-control">
     @if (isEmailError()) {
       <span class="small text-danger">{{emailErrorMessage()}}</span>
     }
@@ -11,7 +11,7 @@
 
   <div class="form-group">
     <label for="" class="form-label">Password</label>
-    <input formControlName="password" type="text" class="form-control">
+    <input formControlName="password" type="password" class="form-control">
     @if (isPasswordError()) {
       <span class="small text-danger">{{passwordErrorMessage()}}</span>
     }

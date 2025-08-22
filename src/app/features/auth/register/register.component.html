@@ -21,7 +21,7 @@
 
   <div class="form-group">
     <label for="" class="form-label">Email</label>
-    <input formControlName="email" type="text" class="form-control">
+    <input formControlName="email" type="email" class="form-control">
 
     @if (isError(email)) {
       <span class="small text-danger">{{errorMessage(email)}}</span>
@@ -90,7 +90,7 @@
   <div formGroupName="passwords">
     <div class="form-group">
       <label for="" class="form-label">Password</label>
-      <input formControlName="password" type="text" class="form-control">
+      <input formControlName="password" type="password" class="form-control">
 
       @if (isError(password ?? null)) {
         <span class="small text-danger">{{errorMessage(password ?? null)}}</span>
@@ -99,7 +99,7 @@
 
     <div class="form-group">
       <label for="" class="form-label">Repeat Password</label>
-      <input formControlName="repeatPassword" type="text" class="form-control">
+      <input formControlName="repeatPassword" type="password" class="form-control">
       @if (isError(passwords ?? null)) {
         <span class="small text-danger">{{errorMessage(passwords ?? null)}}</span>
       }
