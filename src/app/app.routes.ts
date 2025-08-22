@@ -5,6 +5,7 @@ import { RegisterComponent } from './features/auth/register/register.component';
 import { UsersComponent } from './features/users/users/users.component';
 import { MessagesComponent } from './features/messages/messages/messages.component';
 import { ProfileComponent } from './features/users/profile/profile.component';
+import { ConversationComponent } from './features/messages/conversation/conversation.component';
 
 export const routes: Routes = [
   { path: '', component: HomeComponent },
@@ -14,5 +15,8 @@ export const routes: Routes = [
     { path: '', component: UsersComponent },
     { path: ':userId/profile', component: ProfileComponent }
   ]},
-  { path: 'messages', component: MessagesComponent }
+  { path: 'messages', children: [
+    { path: '', component: MessagesComponent },
+    { path: 'users/:userId/conversation', component: ConversationComponent }
+  ]}
 ];
