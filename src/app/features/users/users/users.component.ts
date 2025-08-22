@@ -27,6 +27,12 @@ export class UsersComponent implements OnInit {
   }
 
   public ngOnInit() {
+    this.usersService
+      .getAll(this.pageNumber() ?? '', this.usersPerPageCount() ?? '')
+      .subscribe(usersPaginated => {
+        this.usersPaginated.set(usersPaginated);
+      });
+
     this.route.queryParamMap
       .subscribe(queryParams => {
         this.pageNumber.set(queryParams.get('pageNumber'));
