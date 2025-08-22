@@ -31,7 +31,7 @@ export class AuthService {
     this._user.set(JSON.parse(userData));
   }
 
-  public register(registerData: RegisterModel) {
+  public register(registerData: RegisterModel): Observable<UserAuthModel> {
     return this.httpClient
       .post<UserAuthModel>(this.baseUrl + '/auth/register', registerData)
       .pipe(
