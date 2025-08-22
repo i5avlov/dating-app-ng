@@ -13,8 +13,8 @@ export class UsersService {
 
   constructor(private httpClient: HttpClient) { }
 
-  public getAll(): Observable<UsersPaginatedModel> {
-    return this.httpClient.get<UsersPaginatedModel>(this.baseUrl + '/users');
+  public getAll(pageNumber: string, usersPerPageCount: string): Observable<UsersPaginatedModel> {
+    return this.httpClient.get<UsersPaginatedModel>(this.baseUrl + '/users' + '?pageNumber=' + pageNumber + '&usersPerPageCount=' + usersPerPageCount);
   }
 
   public getProfileDataById(userId: string | null): Observable<UserProfileModel | null> {

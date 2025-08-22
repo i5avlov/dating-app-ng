@@ -1,6 +1,8 @@
+<h1 class="h3">Users</h1>
+
 <div class="members-list">
     <div class="row gy-3">
-        @for (user of usersPaginated?.elements; track $index) {
+        @for (user of usersPaginated()?.elements; track $index) {
         <div class="col-md-3 gx-2">
             <div class="member p-3">
                 <div class="image-holder image-holder-user-index rounded">
@@ -12,22 +14,26 @@
 
                 <p>
                   {{user.description | slice:0:50}}
-
                   @if(user.description.length > 50){
                   <span>...</span>
                   }
                 </p>
 
                 <div class="button-group d-flex">
-                    <!-- <form action="/users/like" method="POST">
-                        <input name="user-id" value="{{user._id}}" type="hidden">
-                        <button class="btn btn-outline-success" type="submit">Like</button>
-                    </form> -->
-
-                    <a class="btn btn-outline-primary ms-2" href="/users/{{user._id}}/profile">View Profile</a>
+                    <a class="btn btn-outline-primary" href="/users/{{user._id}}/profile">View Profile</a>
                 </div>
             </div>
         </div>
       }
     </div>
+</div>
+
+<div class="paging">
+    <ul class="pagination mt-4">
+        @for (entry of [].constructor(usersPaginated()?.pagesCount); track $index;) {
+        <li class="page-item">
+            <a class="page-link" [routerLink]="['/users']" [queryParams]="{ pageNumber: $index + 1, usersPerPageCount: usersPaginated()?.perPageCount}">{{$index + 1}}</a>
+        </li>
+        }
+    </ul>
 </div>
