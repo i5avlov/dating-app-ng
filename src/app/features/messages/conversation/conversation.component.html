@@ -1,0 +1,63 @@
+<h1 class="h3">Send Message</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="d-flex flex-column">
+          @for (message of conversationData()?.messages; track $index) {
+          <div
+              style="width: 50%;"
+              class="message d-flex flex-column"
+              [class.sent-user-current]="message.sender._id === currentUserId"
+              [class.sent-user-other]="message.sender._id === conversationPartnerId"
+          >
+              <p class="mb-1">{{message.content}}</p>
+              <span>{{message.sendDate | date}}</span>
+
+              <div class="user d-flex align-items-center">
+                <div class="image-holder image-holder-user">
+                    <img src="{{message.sender.imageUrl}}" alt="">
+                </div>
+
+                <div class="ms-2">
+                    <p class="mb-0"></p>
+                </div>
+            </div>
+          </div>
+          }
+
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="user d-flex align-items-center mb-4">
+            <div class="image-holder image-holder-user image-holder-user-receiver-conversation">
+                <img [src]="conversationData()?.partnerData?.imageUrl" alt="">
+            </div>
+
+            <div class="ms-2">
+                <p class="mb-0">{{getUserName(conversationData()?.partnerData?.firstName, conversationData()?.partnerData?.lastName)}}</p>
+
+                <dl class="profile-info d-flex mb-1">
+                    <div class="d-flex">
+                        <dt class="">City</dt><dd class="ms-1">{{conversationData()?.partnerData?.city}}</dd>
+                    </div>
+                    <div class="d-flex ms-2">
+                        <dt class="">Age</dt><dd class="ms-1">{{getUserAge(conversationData()?.partnerData?.dateOfBirth)}}</dd>
+                    </div>
+                </dl>
+
+                <a class="btn btn-outline-success" href="/users//profile">View Profile</a>
+            </div>
+        </div>
+
+        <form [formGroup]="messageForm" (ngSubmit)="onSubmit()">
+            <div class="form-group">
+                <label for="" class="form-label">Message</label>
+                <textarea formControlName="content" id="" class="form-control" rows="3"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-success mt-2">Send</button>
+        </form>
+    </div>
+</div>
+
