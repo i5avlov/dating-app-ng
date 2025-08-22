@@ -33,7 +33,7 @@ export class ProfileComponent implements OnInit {
     return this.usersService.getUserName(firstName, lastName);
   }
 
-  public getUserAge(dateOfBirth?: Date) {
+  public getUserAge(dateOfBirth?: string) {
     return this.usersService.getUserAge(dateOfBirth);
   }
 

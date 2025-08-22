@@ -28,22 +28,22 @@ export class UsersService {
     return `${firstName} ${lastName}`;
   }
 
-   public getUserAge(dateOfBirth?: Date) {
-      if (!dateOfBirth) {
-        return;
-      }
-
-      const now = new Date(Date.now());
-      const birthdate = new Date(dateOfBirth);
-
-      let age = now.getFullYear() - birthdate.getFullYear();
-      const yearsAgo = new Date(Date.now());
-      yearsAgo.setFullYear(now.getFullYear() - age);
-      if (yearsAgo.getMonth() < birthdate.getMonth()
-          || (birthdate.getMonth() === yearsAgo.getMonth() && yearsAgo.getDate() < birthdate.getDate())) {
-              age -= 1;
-      }
-
-      return age;
+  public getUserAge(dateOfBirth?: string | undefined) {
+    if (!dateOfBirth) {
+      return;
     }
+
+    const now = new Date(Date.now());
+    const birthdate = new Date(dateOfBirth);
+
+    let age = now.getFullYear() - birthdate.getFullYear();
+    const yearsAgo = new Date(Date.now());
+    yearsAgo.setFullYear(now.getFullYear() - age);
+    if (yearsAgo.getMonth() < birthdate.getMonth()
+        || (birthdate.getMonth() === yearsAgo.getMonth() && yearsAgo.getDate() < birthdate.getDate())) {
+            age -= 1;
+    }
+
+    return age;
+  }
 }

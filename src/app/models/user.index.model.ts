@@ -4,7 +4,7 @@ export interface UserIndexModel {
   lastName: string;
   description: string;
   imageUrl: string;
-  dateOfBirth: Date;
+  dateOfBirth: string;
   gender: string;
   city: string;
 }

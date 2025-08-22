@@ -4,7 +4,7 @@ export interface UserProfileModel {
   lastName: string;
   description: string;
   imageUrl: string;
-  dateOfBirth: Date;
+  dateOfBirth: string;
   interests: string;
   lookingFor: string;
   gender: string;
