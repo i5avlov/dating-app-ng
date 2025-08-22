@@ -6,6 +6,7 @@ export interface UserProfileModel {
   imageUrl: string;
   dateOfBirth: Date;
   interests: string;
+  lookingFor: string;
   gender: string;
   city: string;
 }
