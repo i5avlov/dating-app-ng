@@ -1,1 +1,112 @@
-<p>register works!</p>
+<h1>Register</h1>
+
+<form class="form" [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+  <div class="form-group">
+      <label for="" class="form-label">First Name</label>
+      <input formControlName="firstName" type="text" class="form-control">
+
+      @if (isError(firstName)) {
+        <span class="small text-danger">{{errorMessage(firstName)}}</span>
+      }
+  </div>
+
+  <div class="form-group">
+    <label for="" class="form-label">Last Name</label>
+    <input formControlName="lastName" type="text" class="form-control">
+
+    @if (isError(lastName)) {
+      <span class="small text-danger">{{errorMessage(lastName)}}</span>
+    }
+  </div>
+
+  <div class="form-group">
+    <label for="" class="form-label">Email</label>
+    <input formControlName="email" type="text" class="form-control">
+
+    @if (isError(email)) {
+      <span class="small text-danger">{{errorMessage(email)}}</span>
+    }
+  </div>
+
+  <div class="form-group">
+    <label for="" class="form-label">Image Url</label>
+    <input formControlName="imageUrl" type="text" class="form-control">
+
+    @if (isError(imageUrl)) {
+      <span class="small text-danger">{{errorMessage(imageUrl)}}</span>
+    }
+  </div>
+
+  <div class="form-group">
+    <label for="" class="form-label">Description</label>
+    <textarea formControlName="description" type="text" class="form-control"></textarea>
+
+    @if (isError(description)) {
+      <span class="small text-danger">{{errorMessage(description)}}</span>
+    }
+  </div>
+
+  <div class="form-group">
+    <label for="" class="form-label">Interests</label>
+    <textarea formControlName="interests" type="text" class="form-control"></textarea>
+  </div>
+
+  <div class="form-group">
+    <label for="" class="form-label">Looking For</label>
+    <textarea formControlName="lookingFor" type="text" class="form-control"></textarea>
+  </div>
+
+  <div class="form-group">
+    <label for="" class="form-label">Birthdate</label>
+    <input formControlName="dateOfBirth" type="date" class="form-control">
+
+    @if (isError(dateOfBirth)) {
+      <span class="small text-danger">{{errorMessage(dateOfBirth)}}</span>
+    }
+  </div>
+
+  <div class="form-group">
+    <label for="" class="form-label">Gender</label>
+
+    <select formControlName="gender" type="text" class="form-control">
+      @for (gender of genders; track $index) {
+      <option value="{{gender.name}}">{{gender.name}}</option>
+      }
+    </select>
+
+  </div>
+
+  <div class="form-group">
+    <label for="" class="form-label">City</label>
+
+    <select formControlName="city" type="text" class="form-control">
+      @for (city of cities; track $index) {
+      <option value="{{city.name}}">{{city.name}}</option>
+      }
+    </select>
+
+  </div>
+
+  <div formGroupName="passwords">
+    <div class="form-group">
+      <label for="" class="form-label">Password</label>
+      <input formControlName="password" type="text" class="form-control">
+
+      @if (isError(password ?? null)) {
+        <span class="small text-danger">{{errorMessage(password ?? null)}}</span>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="" class="form-label">Repeat Password</label>
+      <input formControlName="repeatPassword" type="text" class="form-control">
+      @if (isError(passwords ?? null)) {
+        <span class="small text-danger">{{errorMessage(passwords ?? null)}}</span>
+      }
+    </div>
+  </div>
+
+  <div class="buttons mt-3">
+    <button type="submit" class="btn btn-outline-success">Register</button>
+  </div>
+</form>

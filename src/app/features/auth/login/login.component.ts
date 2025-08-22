@@ -82,8 +82,6 @@ export class LoginComponent {
       return;
     }
 
-    console.log(this.loginForm.value);
-
     // Send form data
     const { email, password } = this.loginForm.value;
     this.authService
