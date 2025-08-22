@@ -3,6 +3,12 @@
         <div class="image-holder image-holder-profile rounded">
             <img src="{{userProfileData?.imageUrl}}" alt="">
         </div>
+
+        @if (userProfileData?._id !== currentUserId) {
+        <div class="button-group mt-3">
+            <a href="/messages/users/{{userProfileData?._id}}/conversation" class="btn btn-outline-success d-block">Send Message</a>
+        </div>
+        }
     </div>
 
     <div class="col-md-7">

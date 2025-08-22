@@ -3,6 +3,7 @@ import { UsersService } from '../../../core/services/users.service';
 import { UserProfileModel } from '../../../models/user.profile.model';
 import { ActivatedRoute } from '@angular/router';
 import { UserIndexModel } from '../../../models/user.index.model';
+import { AuthService } from '../../../core/services/auth.service';
 
 @Component({
   selector: 'app-profile',
@@ -13,14 +14,17 @@ import { UserIndexModel } from '../../../models/user.index.model';
 })
 export class ProfileComponent implements OnInit {
   public userProfileData: UserProfileModel | null = null;
+  public currentUserId: string | undefined;
 
   public constructor(
     private usersService: UsersService,
+    private authService: AuthService,
     private route: ActivatedRoute
   ) {}
 
   public ngOnInit() {
     const userId: string | null = this.route.snapshot.paramMap.get('userId');
+    this.currentUserId = this.authService.user()?.id;
 
     this.usersService
       .getProfileDataById(userId)
