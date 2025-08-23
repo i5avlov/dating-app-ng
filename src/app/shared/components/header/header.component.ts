@@ -1,7 +1,7 @@
 import { Component, computed, Signal, signal } from '@angular/core';
 import { RouterLink } from "@angular/router";
 import { AuthService } from '../../../core/services/auth.service';
-import { UserAuthModel } from '../../../models/user.auth.model';
+import { UserAuthModel } from '../../../models/users/user.auth.model';
 
 @Component({
   selector: 'app-header',
