@@ -21,4 +21,17 @@ export class HeaderComponent {
     this.authService.logout();
   }
 
+  protected get userId() {
+    return this.authService.user()?.id;
+  }
+
+  protected get userName() {
+    return this.authService.user()?.userName;
+  }
+
+  protected get userImageUrl() {
+    return this.authService.user()?.imageUrl;
+
+  }
+
 }
