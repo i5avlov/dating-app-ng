@@ -1,7 +1,7 @@
 export interface ConversationPartnerModel {
-  firstName: string;
-  lastName: string;
+  id: string;
+  userName: string;
   imageUrl: string;
-  dateOfBirth: string;
+  age: string;
   city: string;
 }

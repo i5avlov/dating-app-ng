@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { UsersService } from '../../../core/services/users.service';
-import { UserProfileModel } from '../../../models/user.profile.model';
+import { UserProfileModel } from '../../../models/users/user.profile.model';
 import { ActivatedRoute } from '@angular/router';
-import { UserIndexModel } from '../../../models/user.index.model';
+import { UserIndexModel } from '../../../models/users/user.index.model';
 import { AuthService } from '../../../core/services/auth.service';
 
 @Component({

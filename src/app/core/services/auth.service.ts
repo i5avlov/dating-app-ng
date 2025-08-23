@@ -1,9 +1,9 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, signal } from '@angular/core';
-import { LoginModel } from '../../models/login.model';
-import { UserAuthModel } from '../../models/user.auth.model';
+import { LoginModel } from '../../models/auth/login.model';
+import { UserAuthModel } from '../../models/users/user.auth.model';
 import { Observable, tap } from 'rxjs';
-import { RegisterModel } from '../../models/register.model';
+import { RegisterModel } from '../../models/auth/register.model';
 
 @Injectable({
   providedIn: 'root'
@@ -15,7 +15,7 @@ export class AuthService {
   // Current user
   private _user = signal<UserAuthModel | null>(null);
 
-  // Public readonly current user
+  // Public readonly current users
   public user = this._user.asReadonly();
 
   constructor(private httpClient: HttpClient) {

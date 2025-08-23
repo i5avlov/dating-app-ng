@@ -1,9 +1,8 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, signal } from '@angular/core';
 import { Observable, of } from 'rxjs';
-import { UsersPaginatedModel } from '../../models/users.paginated.model';
-import { UserProfileModel } from '../../models/user.profile.model';
-import { UserIndexModel } from '../../models/user.index.model';
+import { UsersPaginatedModel } from '../../models/users/users.paginated.model';
+import { UserProfileModel } from '../../models/users/user.profile.model';
 
 @Injectable({
   providedIn: 'root'

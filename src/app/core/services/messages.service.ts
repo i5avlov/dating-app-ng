@@ -1,9 +1,8 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { MessageConversationModel } from '../../models/message.conversation.model';
-import { MessageSendModel } from '../../models/message.send.model';
-import { ConversationModel } from '../../models/conversation.model';
+import { MessageSendModel } from '../../models/messages/message.send.model';
+import { ConversationModel } from '../../models/messages/conversation.model';
 
 @Injectable({
   providedIn: 'root'

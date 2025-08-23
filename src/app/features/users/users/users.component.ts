@@ -1,8 +1,6 @@
 import { Component, OnInit, signal } from '@angular/core';
 import { UsersService } from '../../../core/services/users.service';
-import { UsersPaginatedModel } from '../../../models/users.paginated.model';
-import { map } from 'rxjs';
-import { UserIndexModel } from '../../../models/user.index.model';
+import { UsersPaginatedModel } from '../../../models/users/users.paginated.model';
 import { SlicePipe } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 

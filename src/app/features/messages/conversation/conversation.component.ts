@@ -1,14 +1,12 @@
 import { Component, OnInit, signal } from '@angular/core';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MessagesService } from '../../../core/services/messages.service';
-import { MessageConversationModel } from '../../../models/message.conversation.model';
-import { MessageSendModel } from '../../../models/message.send.model';
+import { MessageSendModel } from '../../../models/messages/message.send.model';
 import { AuthService } from '../../../core/services/auth.service';
-import { ConversationPartnerModel } from '../../../models/conversation.partner.model';
 import { ActivatedRoute } from '@angular/router';
-import { ConversationModel } from '../../../models/conversation.model';
 import { UsersService } from '../../../core/services/users.service';
 import { DatePipe, NgClass } from '@angular/common';
+import { ConversationModel } from '../../../models/messages/conversation.model';
 
 @Component({
   selector: 'app-conversation',
@@ -71,6 +69,8 @@ export class ConversationComponent implements OnInit {
       .subscribe(response => {
         this.conversationData.set(response);
       });
+
+    this.messageForm.reset();
   }
 
   public getUserName(firstName?: string, lastName?: string) {

@@ -1,5 +1,5 @@
 export interface MessageSenderModel {
-  _id: string;
+  id: string;
   userName: string;
   imageUrl: string;
 }

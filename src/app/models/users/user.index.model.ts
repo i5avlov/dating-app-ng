@@ -1,10 +1,9 @@
 export interface UserIndexModel {
-  _id: string;
-  firstName: string;
-  lastName: string;
+  id: string;
+  userName: string;
   description: string;
   imageUrl: string;
-  dateOfBirth: string;
+  age: string;
   gender: string;
   city: string;
 }
