@@ -22,5 +22,7 @@ export const routes: Routes = [
   { path: 'messages', children: [
     { path: '', component: MessagesComponent },
     { path: 'users/:userId/conversation', component: ConversationComponent }
-  ]}
+  ]},
+
+  { path: '**', component: HomeComponent, pathMatch: 'full' }
 ];
