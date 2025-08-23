@@ -1,5 +1,6 @@
 export interface UserAuthModel {
   id: string;
-  username: string;
+  userName: string;
+  imageUrl: string;
   token: string;
 }
