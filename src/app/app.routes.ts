@@ -9,8 +9,12 @@ import { ConversationComponent } from './features/messages/conversation/conversa
 
 export const routes: Routes = [
   { path: '', component: HomeComponent },
-  { path: 'register', component: RegisterComponent },
-  { path: 'login', component: LoginComponent },
+
+  { path: 'auth', children: [
+    { path: 'register', component: RegisterComponent },
+    { path: 'login', component: LoginComponent },
+  ]},
+
   { path: 'users', children: [
     { path: '', component: UsersComponent },
     { path: ':userId/profile', component: ProfileComponent }
