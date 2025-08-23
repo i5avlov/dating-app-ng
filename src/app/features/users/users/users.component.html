@@ -9,8 +9,8 @@
                     <img src="{{user.imageUrl}}" alt="">
                 </div>
 
-                <h4 class="member-heading mt-2 mb-0">{{getUserName(user)}}</h4>
-                <p><span>{{getUserAge(user)}} years | {{user.city}}</span></p>
+                <h4 class="member-heading mt-2 mb-0">{{user.userName}}</h4>
+                <p><span>{{user.age}} years | {{user.city}}</span></p>
 
                 <p>
                   {{user.description | slice:0:50}}
@@ -20,7 +20,7 @@
                 </p>
 
                 <div class="button-group d-flex">
-                    <a class="btn btn-outline-primary" href="/users/{{user._id}}/profile">View Profile</a>
+                    <a class="btn btn-outline-primary" href="/users/{{user.id}}/profile">View Profile</a>
                 </div>
             </div>
         </div>

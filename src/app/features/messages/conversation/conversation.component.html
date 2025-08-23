@@ -7,8 +7,8 @@
           <div
               style="width: 50%;"
               class="message d-flex flex-column"
-              [class.sent-user-current]="message.sender._id === currentUserId"
-              [class.sent-user-other]="message.sender._id === conversationPartnerId"
+              [class.sent-user-current]="message.sender.id === currentUserId"
+              [class.sent-user-other]="message.sender.id === conversationPartnerId"
           >
               <p class="mb-1">{{message.content}}</p>
               <span>{{message.sendDate | date}}</span>
@@ -19,7 +19,7 @@
                 </div>
 
                 <div class="ms-2">
-                    <p class="mb-0"></p>
+                    <p class="mb-0">{{message.sender.id === currentUserId ? "Me" : message.sender.userName}}</p>
                 </div>
             </div>
           </div>
@@ -35,18 +35,18 @@
             </div>
 
             <div class="ms-2">
-                <p class="mb-0">{{getUserName(conversationData()?.partnerData?.firstName, conversationData()?.partnerData?.lastName)}}</p>
+                <p class="mb-0">{{conversationData()?.partnerData?.userName}}</p>
 
                 <dl class="profile-info d-flex mb-1">
                     <div class="d-flex">
                         <dt class="">City</dt><dd class="ms-1">{{conversationData()?.partnerData?.city}}</dd>
                     </div>
                     <div class="d-flex ms-2">
-                        <dt class="">Age</dt><dd class="ms-1">{{getUserAge(conversationData()?.partnerData?.dateOfBirth)}}</dd>
+                        <dt class="">Age</dt><dd class="ms-1">{{conversationData()?.partnerData?.age}}</dd>
                     </div>
                 </dl>
 
-                <a class="btn btn-outline-success" href="/users//profile">View Profile</a>
+                <a class="btn btn-outline-success" href="/users/{{conversationData()?.partnerData?.id}}/profile">View Profile</a>
             </div>
         </div>
 

@@ -20,9 +20,7 @@ export class UsersComponent implements OnInit {
   public constructor(
     private usersService: UsersService,
     private route: ActivatedRoute)
-  {
-
-  }
+  { }
 
   public ngOnInit() {
     this.usersService
@@ -45,14 +43,6 @@ export class UsersComponent implements OnInit {
       .subscribe(queryParams => this.usersPerPageCount.set(queryParams.get('usersPerPageCount')));
 
 
-  }
-
-  public getUserName(user: UserIndexModel) {
-    return this.usersService.getUserName(user.firstName, user.lastName);
-  }
-
-  public getUserAge(user: UserIndexModel) {
-    return this.usersService.getUserAge(user.dateOfBirth);
   }
 
 }

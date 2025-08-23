@@ -33,12 +33,4 @@ export class ProfileComponent implements OnInit {
       });
   }
 
-  public getUserName(firstName?: string, lastName?: string) {
-    return this.usersService.getUserName(firstName, lastName);
-  }
-
-  public getUserAge(dateOfBirth?: string) {
-    return this.usersService.getUserAge(dateOfBirth);
-  }
-
 }
