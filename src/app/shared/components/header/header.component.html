@@ -15,8 +15,8 @@
         @if (user()) {
           <li class="nav-item"><a class="nav-link" (click)="logout()">Logout</a></li>
         } @else {
-        <li class="nav-item"><a class="nav-link" routerLink="/login">Login</a></li>
-        <li class="nav-item"><a class="nav-link" routerLink="/register">Register</a></li>
+        <li class="nav-item"><a class="nav-link" routerLink="/auth/login">Login</a></li>
+        <li class="nav-item"><a class="nav-link" routerLink="/auth/register">Register</a></li>
         }
       </ul>
     </nav>
